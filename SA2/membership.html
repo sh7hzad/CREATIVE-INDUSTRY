@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans | Boxa Gym</title>
+    <link rel="stylesheet" href="foundation.css">
+    <link rel="stylesheet" href="configurator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .membership-hero {
+            padding: 150px 0 60px;
+            text-align: center;
+            background: linear-gradient(to bottom, #000, #111);
+        }
+        
+        .member-count-bar {
+            background: var(--gold-accent);
+            color: #000;
+            padding: 15px 0;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .price-card {
+            background: #111;
+            border: 1px solid #222;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card:hover {
+            border-color: var(--gold-accent);
+            transform: translateY(-10px);
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--gold-accent);
+            background: #161616;
+        }
+
+        .price-card h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .price-card .cost { font-size: 3.5rem; color: var(--gold-accent); font-family: var(--font-display); }
+        
+        .price-card .currency { 
+            font-size: 1.2rem; 
+            vertical-align: middle; 
+            margin-right: 8px; 
+            font-family: 'Inter', sans-serif;
+            opacity: 0.8;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+            color: #888;
+            text-align: left;
+            line-height: 2;
+        }
+
+        .feature-list li i { color: var(--gold-accent); margin-right: 10px; }
+
+        .btn-join {
+            background: var(--gold-accent);
+            color: #000;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-family: var(--font-display);
+            display: inline-block;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+    <div class="container nav-container">
+        <a href="landing.html"><img src="logo.jpg" alt="Boxa Logo" class="site-logo"></a>
+        <div class="menu-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('active'); this.classList.toggle('open');">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="landing.html">Home</a></li>
+                <li><a href="membership.html" class="active">Memberships</a></li>
+                <li><a href="portal.html">Portal</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    </header>
+
+    <div class="member-count-bar">
+        Join 340+ Active Members Building Elite Physique in Shabiya
+    </div>
+
+    <section class="membership-hero container">
+        <h1 class="reveal">CHOOSE YOUR <span class="gold-text">PLAN</span></h1>
+        <p style="color: #666;">Flexible subscriptions designed for Fat Loss, Muscle Gain, and Total Fitness.</p>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h2>1 MONTH</h2>
+                <div class="cost"><span class="currency">د.إ</span>200</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Full Gym Access</li>
+                    <li><i class="fas fa-check"></i> Fat Loss Protocols</li>
+                    <li><i class="fas fa-check"></i> Free Assessment</li>
+                </ul>
+                <a href="#" class="btn-join">GET STARTED</a>
+            </div>
+
+            <div class="price-card">
+                <h2>2 MONTHS</h2>
+                <div class="cost"><span class="currency">د.إ</span>300</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Multi-Month Discount</li>
+                    <li><i class="fas fa-check"></i> Muscle Gain Programs</li>
+                    <li><i class="fas fa-check"></i> General Fitness Track</li>
+                </ul>
+                <a href="#" class="btn-join">SAVE د.إ100</a>
+            </div>
+
+            <div class="price-card popular">
+                <div style="background:var(--gold-accent); color:#000; font-size:0.7rem; position:absolute; top:10px; right:-30px; transform:rotate(45deg); width:120px;">MOST POPULAR</div>
+                <h2>3 MONTHS</h2>
+                <div class="cost"><span class="currency">د.إ</span>400</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                    <li><i class="fas fa-check"></i> Personalized Goal Setting</li>
+                    <li><i class="fas fa-check"></i> Best for Transformation</li>
+                </ul>
+                <a href="#" class="btn-join">SELECT PLAN</a>
+            </div>
+
+            <div class="price-card">
+                <h2>6 MONTHS</h2>
+                <div class="cost"><span class="currency">د.إ</span>650</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Long-Term Commitment</li>
+                    <li><i class="fas fa-check"></i> Massive Savings</li>
+                    <li><i class="fas fa-check"></i> Advanced Training Plans</li>
+                </ul>
+                <a href="#" class="btn-join">BEST VALUE</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #444; border-top: 1px solid #222;">
+        © 2026 Boxa Gym & Fitness Abu Dhabi
+    </footer>
+
+</body>
+</html>

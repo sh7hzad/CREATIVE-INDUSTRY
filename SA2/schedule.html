@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule | Boxa Gym</title>
+    <link rel="stylesheet" href="foundation.css">
+    <link rel="stylesheet" href="configurator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .schedule-container { margin-top: 120px; padding-bottom: 60px; }
+        
+        /* --- TABLE STYLING --- */
+        .schedule-table-wrapper { overflow-x: auto; } 
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--dark-surface);
+            margin-top: 30px;
+        }
+        .schedule-table th, .schedule-table td {
+            padding: 25px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        .schedule-table th {
+            color: var(--gold-accent);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+        .book-btn {
+            background: var(--gold-accent);
+            color: #000;
+            padding: 10px 20px;
+            font-family: var(--font-display);
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .book-btn {
+        background: var(--gold-accent);
+        color: #000;
+        padding: 10px 20px;
+        font-family: var(--font-display);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .book-btn:hover {
+        background: #fff;
+        transform: scale(1.05);
+        box-shadow: 0 0 15px var(--gold-glow);
+    }
+    
+    
+    .btn-full {
+        background: #222 !important;
+        color: #555 !important;
+        cursor: not-allowed;
+    }
+
+        /* --- HAMBURGER MENU LOGIC --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--gold-accent);
+        }
+
+        @media (max-width: 992px) {
+            .menu-toggle { display: flex; z-index: 1100; }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 100%; height: 100vh;
+                background: rgba(10,10,10,0.98);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: 0.4s ease;
+                z-index: 1000;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-menu ul { flex-direction: column; gap: 30px; text-align: center; }
+            
+            .schedule-table th, .schedule-table td { padding: 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+      document.querySelectorAll('.book-btn').forEach(button => {
+          button.addEventListener('click', function() {
+              if (!this.classList.contains('btn-full')) {
+                  const className = this.parentElement.parentElement.cells[0].innerText;
+                  alert(`Booking requested for: ${className}. Confirming with coach...`);
+                  this.innerText = "REQUESTED";
+                  this.style.opacity = "0.7";
+               }
+            });
+        });
+    </script>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo-space">
+                <a href="landing.html"><img src="logo.jpg" alt="Boxa Logo" class="site-logo"></a>
+            </div>
+
+            <div class="menu-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
+                <span></span><span></span><span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="landing.html">Home</a></li>
+                    <li><a href="portal.html">Dashboard</a></li>
+                    <li><a href="membership.html">Memberships</a></li>
+                    <li><a href="login.html" class="gold-text">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container schedule-container">
+        <h1 class="gold-text reveal">Training & Fitness Schedule</h1>
+        <p style="color: #666; margin-bottom: 20px;">Book your session for Fat Loss, Muscle Gaining, or General Fitness.</p>
+        
+        <div class="schedule-table-wrapper">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Goal</th>
+                        <th>Time</th>
+                        <th>Trainer</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Fat Loss Circuit</td>
+                        <td>06:00 PM</td>
+                        <td>Coach Jinseena</td>
+                        <td><button class="book-btn">Book Spot</button></td>
+                    </tr>
+                    <tr>
+                        <td>Hypertrophy (Muscle Gain)</td>
+                        <td>08:00 PM</td>
+                        <td>Coach Rameez</td>
+                        <td><button class="book-btn">Book Spot</button></td>
+                    </tr>
+                    <tr>
+                        <td>General Fitness</td>
+                        <td>09:30 PM</td>
+                        <td>Coach Arif</td>
+                        <td><button class="book-btn">Book Spot</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

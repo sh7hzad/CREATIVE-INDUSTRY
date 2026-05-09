@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Boxa Gym Abu Dhabi</title>
+    <link rel="stylesheet" href="foundation.css">
+    <link rel="stylesheet" href="configurator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- HIGH PERFORMANCE VISUALS --- */
+        .contact-hero-split {
+            display: flex;
+            min-height: 100vh;
+            margin-top: 100px; 
+        }
+
+        .split-image {
+            flex: 1;
+            background: linear-gradient(75deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%), url('heavybag1.avif') center/cover;
+            filter: grayscale(1);
+            position: relative;
+        }
+
+        .split-form {
+            width: 550px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border-left: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 50px;
+            box-shadow: -20px 0 50px rgba(0,0,0,0.7);
+        }
+
+        .contact-icon-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .icon-item {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid #222;
+            background: rgba(10,10,10,0.9);
+            transition: 0.3s;
+        }
+
+        .icon-item:hover {
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .icon-item i {
+            font-size: 2.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 15px;
+        }
+
+        .icon-item a {
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+
+        .hours-panel {
+            background: var(--dark-surface);
+            padding: 50px;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .hours-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .hours-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-left: 4px solid var(--gold-accent);
+            width: 48%;
+        }
+
+        .hours-card h4 {
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 450px;
+            margin-top: -100px;
+            filter: grayscale(1) invert(0.9) opacity(0.8);
+            border: 1px solid #333;
+        }
+
+        @media (max-width: 992px) {
+            .contact-hero-split { flex-direction: column; margin-top: 80px; }
+            .split-form { width: 100%; padding: 40px 20px; }
+            .hours-flex { flex-direction: column; gap: 20px; }
+            .hours-card { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .split-image { height: 250px; width: 100%; }
+            .split-form h1 { font-size: 2.5rem !important; }
+            .contact-icon-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo-space">
+                <a href="landing.html"><img src="logo.jpg" alt="Boxa Logo" class="site-logo"></a>
+            </div>
+            
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="landing.html">Home</a></li>
+                    <li><a href="membership.html">Memberships</a></li>
+                    <li><a href="portal.html">Portal</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-hero-split">
+            <div class="split-image">
+                <h1 style="z-index: 1; font-family: var(--font-display); font-size: 8rem; opacity: 0.15; position: absolute; left: 20px; bottom: 20px;">BOXA</h1>
+            </div>
+
+            <div class="split-form">
+                <h1 class="reveal" style="font-size: 4rem; line-height: 1; font-family: var(--font-display);">Connect <br> With <span class="gold-text">Elite</span></h1>
+                <p style="color: #888; margin-bottom: 30px; line-height: 1.8;">Shabiya ME10, Abu Dhabi, UAE. Standing by to customize a path to high-performance.</p>
+
+                <div class="contact-icon-group reveal">
+                    <div class="icon-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <br><a href="https://wa.me/971558813475" target="_blank" rel="noopener noreferrer">+971 55 881 3475</a>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-phone"></i>
+                        <br><a href="tel:026752756">(02) 675 2756</a>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-envelope"></i>
+                        <br><a href="mailto:boxagym1fitness@gmail.com">boxagym1fitness@gmail.com</a>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fab fa-instagram"></i>
+                        <br><a href="https://www.instagram.com/boxagymfitness/" target="_blank" rel="noopener noreferrer">@BOXAGYM</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hours-panel reveal">
+            <div class="container">
+                <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                    <div style="width: 300px; aspect-ratio: 1/1; background: url('dumbells.avif') center/cover; border: 1px solid #333; filter: brightness(0.7);"></div>
+                    
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 class="gold-text" style="font-family: var(--font-display);">Operational Hours</h2>
+                        <p style="color: #666; font-size: 0.9rem;">Shabiya ME10 Facility Abu Dhabi</p>
+                        <div class="hours-flex">
+                            <div class="hours-card">
+                                <h4>SATURDAY - THURSDAY</h4>
+                                <span class="gold-text" style="font-family: var(--font-display);">05:00 AM - 01:00 AM</span>
+                            </div>
+                            <div class="hours-card">
+                                <h4>FRIDAY</h4>
+                                <span class="gold-text" style="font-family: var(--font-display);">02:00 PM - 10:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="map-wrapper reveal">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3634.331562916896!2d54.5126131!3d24.3698481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e412f86588277%3A0x6d9159049a444d32!2sBoxa%20Gym%20%26%20Fitness!5e0!3m2!1sen!2sae!4v1712121212121!5m2!1sen!2sae" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </main>
+
+    <footer style="background: #000; padding: 40px 0; border-top: 1px solid #222;">
+        <div class="container text-center">
+            <img src="logo.jpg" alt="Logo" style="height: 40px; margin-bottom: 15px; opacity: 0.4;">
+            <p class="copyright" style="font-size: 0.75rem; color: #444;">© 2026 Boxa Gym Abu Dhabi.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Portal | Boxa Gym</title>
+    <link rel="stylesheet" href="foundation.css">
+    <link rel="stylesheet" href="configurator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        .portal-grid { display: grid; grid-template-columns: 350px 1fr; gap: 40px; margin-top: 120px; }
+        .sidebar { background: var(--dark-surface); padding: 40px; border: 1px solid #333; height: fit-content; }
+        .qr-section { text-align: center; padding: 30px; background: #fff; color: #000; margin-top: 30px; border-radius: 5px; }
+        .workout-card { background: var(--dark-surface); padding: 40px; border: 1px solid #333; border-left: 5px solid var(--gold-accent); }
+        @media (max-width: 992px) {
+            .portal-grid { grid-template-columns: 1fr; margin-top: 100px; padding: 0 20px; }
+            .menu-toggle { display: flex !important; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1100; }
+            .menu-toggle span { width: 25px; height: 3px; background: var(--gold-accent); }
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background: rgba(10, 10, 10, 0.98); display: flex; align-items: center; justify-content: center; transition: 0.4s ease; z-index: 1000; }
+            .nav-menu.active { right: 0; }
+            .nav-menu ul { flex-direction: column; gap: 30px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo-space">
+                <a href="landing.html"><img src="logo.jpg" alt="Boxa Logo" class="site-logo"></a>
+            </div>
+
+            <div class="menu-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
+                <span></span><span></span><span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="landing.html">Home</a></li>
+                    <li><a href="schedule.html">Classes</a></li>
+                    <li><a href="#" onclick="logoutUser()" class="gold-text">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container portal-grid">
+        <aside class="sidebar">
+            <h2 class="gold-text" style="font-size: 2rem;">Member ID</h2>
+            <div class="qr-section">
+                <div id="qrCode" style="padding: 10px; background: #fff; display: flex; justify-content: center; align-items: center;"></div>
+                <p id="member-name" style="font-family: var(--font-display); font-size: 1.2rem;">LOADING...</p>
+            </div>
+            <div style="margin-top: 30px;">
+                 <p><strong>Status:</strong> <span id="member-status" class="gold-text">Checking...</span></p>
+                 <p><strong>Plan:</strong> <span id="member-plan">No Active Plan</span></p>
+                </div>
+            </aside>
+
+        <section class="portal-main">
+            <h1 id="welcome-msg" class="reveal">Welcome Back</h1>
+            
+            <div class="workout-card">
+                <h3 class="gold-text">Today's Protocol</h3>
+        
+                <div id="empty-protocol">
+                    <p style="color: #888; margin-top: 10px;">No protocol assigned yet.</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Please visit the front desk or contact your coach to initialize your <strong>High Performance</strong> training plan.</p>
+                </div>
+
+                <div id="active-protocol" style="display: none;">
+                    <p id="protocol-name">Loading protocol...</p>
+                    <ul id="exercise-list" style="list-style: none; margin-top: 20px; line-height: 2.5;">
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyAqfyY8Ii0VWUPz3L0C55qEueBOb1qTYyg",
+        authDomain: "boxa-gym.firebaseapp.com",
+        projectId: "boxa-gym",
+        storageBucket: "boxa-gym.firebasestorage.app",
+        messagingSenderId: "677114772144",
+        appId: "1:677114772144:web:f644504806c55badee1975",
+        measurementId: "G-CL58PM0CC6"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged((user) => {
+        if (user) {
+            // Generate QR Code for the user
+            new QRCode(document.getElementById("qrCode"), {
+                text: user.uid,
+                width: 180,
+                height: 180,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+
+            db.collection("members").doc(user.uid).get().then((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                     document.getElementById('member-name').innerText = data.fullName.toUpperCase();
+                     document.getElementById('member-plan').innerText = data.planType || "Gold Membership";
+                     document.getElementById('member-status').innerText = data.status || "Active";
+                     document.getElementById('welcome-msg').innerText = "WELCOME BACK, " + (data.fullName.split(' ')[0]).toUpperCase();
+
+                    if (data.hasProtocol && data.exercises) {
+                        document.getElementById('active-protocol').style.display = 'block';
+                        document.getElementById('empty-protocol').style.display = 'none';
+                        
+                        const list = document.getElementById('exercise-list');
+                         list.innerHTML = ""; 
+                        data.exercises.forEach(ex => {
+                            list.innerHTML += `<li><i class="fas fa-fire-alt" style="color:var(--gold-accent); margin-right:10px;"></i> ${ex}</li>`;
+                        });
+                    }
+                } else {
+                    // Fallback for new users without a Firestore doc
+                    document.getElementById('member-name').innerText = user.email.split('@')[0].toUpperCase();
+                    document.getElementById('member-status').innerText = "Pending Setup";
+                }
+            });
+        } else {
+            window.location.href = 'login.html';
+        }
+    });
+
+    function logoutUser() {
+        auth.signOut().then(() => {
+            window.location.href = 'login.html';
+        });
+    }
+</script>
+</body>
+</html>
